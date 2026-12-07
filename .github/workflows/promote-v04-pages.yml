@@ -1,0 +1,92 @@
+name: Deploy the verified v0.4.0 api site
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the exact artifact from a successful dry run
+        required: true
+        default: false
+        type: boolean
+      rehearsal_run:
+        description: Successful publication-off run ID for this workflow and commit
+        required: false
+        type: string
+      rehearsed_tar_sha256:
+        description: SHA-256 of the TAR from that run
+        required: false
+        type: string
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  prepare:
+    name: Verify qualified archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Check the release, tag and deployment identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ inputs.publish }}
+          PREVIOUS: ${{ inputs.rehearsal_run }}
+          PREVIOUS_HASH: ${{ inputs.rehearsed_tar_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = serhatemrecoban/LeanInfoTheory-API-v0.4.0
+          test "$GITHUB_REF" = refs/heads/main
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+          repo=serhatemrecoban/LeanInfoTheory
+          source=332af552890b7795bfcd7b88a6998f238c8330ab
+          tag=4a520d73185ae4289ab4fe33eadd6222adcd39b4
+          gh api repos/$repo/releases/tags/v0.4.0 | jq -e --arg sha "$source" '.immutable and (.draft == false) and (.prerelease == false) and .tag_name == "v0.4.0" and .target_commitish == $sha' >/dev/null
+          gh api repos/$repo/git/ref/tags/v0.4.0 | jq -e --arg tag "$tag" '.object.type == "tag" and .object.sha == $tag' >/dev/null
+          gh api repos/$repo/git/tags/$tag | jq -e --arg sha "$source" '.tag == "v0.4.0" and .object.type == "commit" and .object.sha == $sha' >/dev/null
+          test "$(gh api repos/$repo/git/commits/$source --jq .tree.sha)" = 8ce76fb78e5a34206923d1940710638afe831386
+          if [[ "$PUBLISH" == true ]]; then
+            [[ "$PREVIOUS" =~ ^[1-9][0-9]*$ ]]
+            test "$PREVIOUS_HASH" = ce828af0820a336f7f565da861e1ff4c36592e2551d5f7c39d8d7d757ce3f3ed
+            gh api repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS | jq -e --arg sha "$GITHUB_SHA" '.head_sha == $sha and .conclusion == "success" and .event == "workflow_dispatch" and .path == ".github/workflows/promote-v04-pages.yml"' >/dev/null
+            gh api repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS/jobs | jq -e 'any(.jobs[]; .name == "Verify qualified archive" and .conclusion == "success") and any(.jobs[]; .name == "Deploy approved archive" and .conclusion == "skipped")' >/dev/null
+          fi
+      - name: Verify the complete bundle against the locally reviewed bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://raw.githubusercontent.com/serhatemrecoban/LeanInfoTheory-API-v0.4.0/eb44399e600bc97cf19a4234da8d321849da0a42/packages/v0.4.0
+          curl --proto '=https' -fsSL --retry 3 "$base/api.zip" -o site.zip
+          echo 'e3b8baf6592ab26e08b0c67fcd93fafdf6d8ee65801e515a9207bda75d1e3924  site.zip' | sha256sum --check --strict
+          test "$(unzip -Z1 site.zip)" = artifact.tar
+          unzip -p site.zip artifact.tar > artifact.tar
+          echo 'ce828af0820a336f7f565da861e1ff4c36592e2551d5f7c39d8d7d757ce3f3ed  artifact.tar' | sha256sum --check --strict
+          tar -tf artifact.tar > members
+          ! grep -Fxq './NOT_FOR_PUBLICATION.txt' members || exit 1
+          tar -xf artifact.tar -O './v0.4.0/leaninfotheory-stage.json' > provenance.json
+          echo 'a232a31930810a0106183506782d92f64d2d878b2a4a2e1d083d3f74008b9278  provenance.json' | sha256sum --check --strict
+          jq -e '.publishable == true and .purpose == "release" and .source == "332af552890b7795bfcd7b88a6998f238c8330ab"' provenance.json >/dev/null
+          echo 'Pages TAR SHA-256: ce828af0820a336f7f565da861e1ff4c36592e2551d5f7c39d8d7d757ce3f3ed' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: github-pages
+          path: artifact.tar
+          if-no-files-found: error
+          retention-days: 7
+  deploy:
+    name: Deploy approved archive
+    if: ${{ inputs.publish }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
