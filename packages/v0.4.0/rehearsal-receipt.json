@@ -1,0 +1,102 @@
+{
+  "api_attestation_sha256": "621fdbc2ead33725089b59f8beb1eab7b17dd0a80a6c138822fbfb9526abbb4a",
+  "api_raw_sha256": "5ce7ccdac4e4bd0ae1cf39cb3179023eef34411badf9af0a14127486ecaf53ed",
+  "api_stage_sha256": "8c74927544a3074dc8aa3986f73d7659a93ca4e493df24c73f8f3d06e2b5c70d",
+  "content_identity": {
+    "LeanInfoTheory": {
+      "excluded": [
+        "NOT_FOR_PUBLICATION.txt",
+        "website-stage.json"
+      ],
+      "files": 5565,
+      "inventory_sha256": "8505d36e62c3ba68cd896246de3889bb971c1f881826ad62076b386a135f6da3"
+    },
+    "LeanInfoTheory-API": {
+      "excluded": [],
+      "files": 5569,
+      "inventory_sha256": "8d43fd5efe9ca6dd4eae8d2f9cb39d33de95fac427f056d103b34f21668cec10"
+    },
+    "LeanInfoTheory-API-v0.3.0": {
+      "excluded": [],
+      "files": 5596,
+      "inventory_sha256": "6127500d813b54b9fba52813ff345d71a15dbcc4a581c2971cc39220f827a966"
+    },
+    "LeanInfoTheory-API-v0.4.0": {
+      "excluded": [
+        "NOT_FOR_PUBLICATION.txt",
+        "v0.4.0/leaninfotheory-stage.json"
+      ],
+      "files": 5609,
+      "inventory_sha256": "b7383a57decdb442fda34ff4096bc03827727e936042e46ba06e027afa891d76"
+    }
+  },
+  "current_api_url": "https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/",
+  "historical": {
+    "LeanInfoTheory-API-v0.3.0/": "30ff27706386cc72e9ef77dc73acacba6393905ca8141644287555f5c200fc0b",
+    "LeanInfoTheory-API/": "bd7c79fe8d0404faa656ca63e8f352c2fa1c207d6091cd3e032a8ad9798b0b87",
+    "LeanInfoTheory/docs/v0.1.0/": "cb58864f20938cde83cffae0b230f654135bb3ffa68c4fba489cc6a834d4566f"
+  },
+  "navigation": {
+    "html_pages": 22222,
+    "links": 12446664,
+    "reviewed_dependency_advisories": {
+      "v0.1.0": 111,
+      "v0.2.0": 110,
+      "v0.3.0": 110,
+      "v0.4.0": 110
+    },
+    "snapshots": {
+      "v0.1.0": {
+        "checked_source_ranges": 601,
+        "commit": "0bef5ef5124d7c33afc1aaed8d4f34a1c3a5ce8f",
+        "search_modules": 5498,
+        "search_results": 246158
+      },
+      "v0.2.0": {
+        "checked_source_ranges": 811,
+        "commit": "953b785fbdbcc9bffe22834124d5e1cbd14a4835",
+        "search_modules": 5531,
+        "search_results": 246607
+      },
+      "v0.3.0": {
+        "checked_source_ranges": 918,
+        "commit": "d12af2d34d49ee493f55c8924cebff815b2953be",
+        "search_modules": 5558,
+        "search_results": 246824
+      },
+      "v0.4.0": {
+        "checked_source_ranges": 987,
+        "commit": "332af552890b7795bfcd7b88a6998f238c8330ab",
+        "search_modules": 5572,
+        "search_results": 246972
+      }
+    }
+  },
+  "publishable": false,
+  "purpose": "rehearsal",
+  "schema": "lean-info-theory.release4-pages.v1",
+  "sites": {
+    "LeanInfoTheory": {
+      "bytes": 662010718,
+      "files": 5567,
+      "sha256": "99771fbb97b1fb96797dd9219c57b349d031a6ade29857320272a9883d58a807"
+    },
+    "LeanInfoTheory-API": {
+      "bytes": 662452623,
+      "files": 5569,
+      "sha256": "bd7c79fe8d0404faa656ca63e8f352c2fa1c207d6091cd3e032a8ad9798b0b87"
+    },
+    "LeanInfoTheory-API-v0.3.0": {
+      "bytes": 663237914,
+      "files": 5596,
+      "sha256": "30ff27706386cc72e9ef77dc73acacba6393905ca8141644287555f5c200fc0b"
+    },
+    "LeanInfoTheory-API-v0.4.0": {
+      "bytes": 663788094,
+      "files": 5611,
+      "sha256": "f4e66761be42a3bd7ee9292a98cd836a160a76b8da954d16458228d69395a2a4"
+    }
+  },
+  "source": "332af552890b7795bfcd7b88a6998f238c8330ab",
+  "source_tree": "8ce76fb78e5a34206923d1940710638afe831386"
+}

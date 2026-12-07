@@ -1,0 +1,48 @@
+{
+  "annotated_tag": "4a520d73185ae4289ab4fe33eadd6222adcd39b4",
+  "historical": {
+    "LeanInfoTheory-API-v0.3.0/": "30ff27706386cc72e9ef77dc73acacba6393905ca8141644287555f5c200fc0b",
+    "LeanInfoTheory-API/": "bd7c79fe8d0404faa656ca63e8f352c2fa1c207d6091cd3e032a8ad9798b0b87",
+    "LeanInfoTheory/docs/v0.1.0/": "cb58864f20938cde83cffae0b230f654135bb3ffa68c4fba489cc6a834d4566f"
+  },
+  "rehearsal_sha256": "22a59268253c6dbca96193324f4aab8c5a21aaf07e3c0eede082d8dbca3f7581",
+  "schema": "lean-info-theory.v04-promotion.v1",
+  "sites": {
+    "api": {
+      "artifact_tar_sha256": "ce828af0820a336f7f565da861e1ff4c36592e2551d5f7c39d8d7d757ce3f3ed",
+      "content_identity": {
+        "excluded": [
+          "NOT_FOR_PUBLICATION.txt",
+          "v0.4.0/leaninfotheory-stage.json"
+        ],
+        "files": 5609,
+        "inventory_sha256": "b7383a57decdb442fda34ff4096bc03827727e936042e46ba06e027afa891d76"
+      },
+      "files": 5610,
+      "inventory_sha256": "d417d3334a0d9a18db68ea3a82990d0c062499cfbd8bf53c5767c48736ba8876",
+      "provenance_path": "v0.4.0/leaninfotheory-stage.json",
+      "provenance_sha256": "a232a31930810a0106183506782d92f64d2d878b2a4a2e1d083d3f74008b9278",
+      "site": "LeanInfoTheory-API-v0.4.0",
+      "zip_sha256": "e3b8baf6592ab26e08b0c67fcd93fafdf6d8ee65801e515a9207bda75d1e3924"
+    },
+    "main": {
+      "artifact_tar_sha256": "194b2ca814140a8c9a998abaae388edd5a27ec06db33c3a7d8571149b74e429f",
+      "content_identity": {
+        "excluded": [
+          "NOT_FOR_PUBLICATION.txt",
+          "website-stage.json"
+        ],
+        "files": 5565,
+        "inventory_sha256": "8505d36e62c3ba68cd896246de3889bb971c1f881826ad62076b386a135f6da3"
+      },
+      "files": 5566,
+      "inventory_sha256": "54008b2248248ac4ee38149f7fd3f0ec16fc890abee8527d9981878eb34adb6d",
+      "provenance_path": "website-stage.json",
+      "provenance_sha256": "6bee278118e9c6113613efb04b52a2d15208a21ef805a8baf3fc5aa666a3c9a8",
+      "site": "LeanInfoTheory",
+      "zip_sha256": "9a3286fcaba81bd1a736280623d48188fcedc1cdaa26f4dc159deadd8e4d191e"
+    }
+  },
+  "source": "332af552890b7795bfcd7b88a6998f238c8330ab",
+  "source_tree": "8ce76fb78e5a34206923d1940710638afe831386"
+}
